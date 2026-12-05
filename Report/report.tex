@@ -1,0 +1,42 @@
+% !TEX TS-program = xelatex
+% !BIB TS-program = bibtex
+\documentclass[12pt,letterpaper]{article}
+\usepackage{style/dsc180reportstyle}
+\setcitestyle{numbers}
+
+\title{Replicating Noise-Aligned RFM Steering on CIFAR-10}
+\author{Shiv Mehta \\ {\tt shm010@ucsd.edu}}
+
+\makeatletter
+\newcommand{\sectionfiverows}[1]{\@@input #1 }
+\makeatother
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Noise-Aligned RFM Steering (NA-RFM) adds class control to a pretrained unconditional diffusion model by combining an early correction based on class image statistics with later activation steering. We examine its CIFAR-10 ablations using five settings at 256 images per class. Raising the noise-alignment strength from 3 to 8 improves target accuracy from 61.99\% to 79.80\%, while mean class Fr\'echet Inception Distance (FID) increases from 91.01 to 111.02. Full NA-RFM reaches 95.70\% accuracy and 94.03 mean class FID. At 2,048 images per class, the saved full-method run reaches 95.80\% accuracy and 45.54 FID, compared with 96.6\% and 41.4 in the original paper. At 256 images per class, RFM-only scores slightly higher on accuracy than full NA-RFM, reversing the accuracy ordering in the paper's ablations.
+\end{abstract}
+
+\maketoc
+\clearpage
+
+\section{Introduction}
+
+An unconditional diffusion model learns to generate samples from a broad data distribution. Steering that model toward a requested class at inference time calls for an additional signal. Gradient-based guidance can obtain that signal by differentiating an external objective during sampling. Wang et al.\ propose NA-RFM, which constructs two guidance signals offline and combines them during sampling without inference-time gradients \cite{wang2026narfm}.
+
+The method uses noise alignment for the early steps, where class-conditioned image statistics provide a coarse correction. It uses a Recursive Feature Machine (RFM) direction in later steps, when the model's activations carry more discriminative information about the target. CIFAR-10 provides a controlled setting for separating these effects, since the same ten classes can be used to build offline guidance, hold the seed bank fixed across settings, and measure both class alignment and distributional fit.
+
+We compare unguided sampling, two noise-alignment strengths, RFM-only steering, and full NA-RFM. We also examine a five-point noise-alignment sweep and compare the full method at 2,048 generated images per class with the paper at the same sample count.
+
+\input{experiments.tex}
+
+\section{Discussion}
+
+The noise-alignment sweep shows that increasing the guidance strength can improve target recognition while making the generated feature distribution less similar to the reference. At the same sample count, RFM-only and full NA-RFM give substantially higher target accuracy than noise alignment alone. At 256 samples per class, the FID advantage of full NA-RFM over RFM-only is small, and its accuracy is slightly lower. A fixed seed bank makes the comparisons easier to interpret, but a single such evaluation does not establish whether the reversal would persist across new seed banks.
+
+Mean class FID is sensitive to the number of generated images and uses the Inception feature space. The much lower FID in the larger full-method run illustrates the importance of reporting sample counts. The remaining same-count gap with the paper is descriptive. Isolating its cause would require controlled comparisons with matched checkpoints, offline fits, evaluation settings, and hardware. The timing measurements support comparison among the Section 5 settings at batch size 64.
+
+\bibliographystyle{style/dsc180bibstyle}
+\bibliography{reference}
+\end{document}

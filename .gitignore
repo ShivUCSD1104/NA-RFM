@@ -1,0 +1,30 @@
+# Operating system and Python
+.DS_Store
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+.env
+
+# Local dataset, pinned dependency checkouts, and generated batches
+/cifar10/
+/na-rfm/
+/results/
+*.pt
+*.pth
+*.ckpt
+/results_section5/**/*_mode=*.png
+
+# LaTeX build files
+/Report/report.pdf
+/Report/build/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.xdv

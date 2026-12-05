@@ -1,0 +1,87 @@
+\section{Methods}
+
+The base model is a frozen unconditional CIFAR-10 improved DDPM U-Net. Noise-Aligned RFM Steering (NA-RFM) constructs class guidance offline and applies it during deterministic, 100-step DDIM sampling \cite{wang2026narfm}. At high noise, noise alignment adds a correction from the difference between class-specific and pooled Gaussian denoising estimates. At lower noise, activation steering shifts the denoiser's block-9 activations along a target-versus-rest direction learned with a Recursive Feature Machine (RFM). The full configuration uses noise-alignment strength $\lambda=3$, RFM strength 1, and a steering extrapolation scale of 2.
+
+The offline Gaussian fits retain 1,000 PCA directions per class using 5,000 training images, with a pooled fit using all 50,000 training images. The RFM directions use activations from 1,000 training images per class, collected at noise level $\sigma\approx0.21$. Figure~\ref{fig:narfm-pca} shows the means and first eight PCA directions for automobile and cat. Table~\ref{tab:narfm-auc} summarizes the saved local offline fits. These held-out AUCs measure target-versus-rest discrimination in feature space.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{section5/pca.png}
+\caption{Means and first eight PCA directions for automobile and cat from the saved local Gaussian fits. Each direction is scaled independently around mid-gray for display.}
+\label{fig:narfm-pca}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lrlr}
+\toprule
+Class & Held-out AUC & Class & Held-out AUC \\
+\midrule
+\sectionfiverows{section5/auc_rows.tex}
+\bottomrule
+\end{tabular}
+\caption{Held-out AUCs for the ten local RFM classifier fits. Automobile had the highest AUC and cat the lowest.}
+\label{tab:narfm-auc}
+\end{table}
+
+The five sampling settings use seeds 0--255 for each requested class. They comprise unguided sampling, noise alignment alone at $\lambda=3$ and $\lambda=8$, RFM alone at all steps, and full NA-RFM. Target accuracy is measured with a frozen CIFAR-10 ConvNeXt-Tiny classifier. FID compares the generated images for each target with its 6,000 real CIFAR-10 images (training and test combined), then averages over the ten classes. Target accuracy measures class alignment through the evaluator, while mean class FID measures agreement between the generated and reference feature distributions.
+
+\section{Results}
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{3}{c}{Section 5, 256/class} & \multicolumn{3}{c}{Paper, 2,048/class} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Setting & Acc.\ (\%) & FID & s/img & Acc.\ (\%) & FID & s/16 img \\
+\midrule
+\sectionfiverows{section5/main_rows.tex}
+\bottomrule
+\end{tabular}
+\caption{Section 5 comparisons with Table 2 of Wang et al.\ \cite{wang2026narfm}. Section 5 timing used batch size 64. Paper timing used batch size 16 on an A100.}
+\label{tab:narfm-main}
+\end{table}
+
+Table~\ref{tab:narfm-main} shows unguided accuracy at 10\%, the baseline expected when the same unconditional seed bank is scored against all ten requested labels. Raising noise-alignment strength from 3 to 8 raises target accuracy by 17.81 percentage points and increases mean class FID from 91.01 to 111.02, reproducing the direction of both effects in the paper. The noise-alignment-only FIDs are below the corresponding paper values, while both RFM settings have higher FIDs. The protocols use different generated sample counts, and that difference alone does not account for the direction of every discrepancy.
+
+At 256 samples per class, full NA-RFM gives slightly lower FID and slightly lower target accuracy than RFM-only. The paper's Table 2 orders the two methods the other way on both metrics. Its 256-sample ablations also put NA-RFM ahead on accuracy (97.9\% for block 9 versus 94.3\% for all-step RFM-only). The saved results establish the ordering in this run without identifying its cause. Within the Section 5 timing measurements, noise alignment alone was fastest, and full NA-RFM took less time per image than RFM at every step. Figures~\ref{fig:narfm-unguided}--\ref{fig:narfm-full} display the same first sixteen seeds for each target and setting.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Source & Images/class & Acc.\ (\%) & Mean class FID \\
+\midrule
+\sectionfiverows{section5/sample_count_rows.tex}
+\bottomrule
+\end{tabular}
+\caption{Full NA-RFM at two sample counts. FID was lower for the larger saved run and remained 4.14 points above the paper at the same count.}
+\label{tab:narfm-count}
+\end{table}
+
+The 2,048-image-per-class experiment in Table~\ref{tab:narfm-count} reaches 95.80\% accuracy and 45.54 FID. The optional noise-alignment sweep in Figure~\ref{fig:narfm-sweep} shows steadily increasing target accuracy. FID initially falls, reaches its minimum at $\lambda=3$, and rises at larger strengths.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.82\linewidth]{section5/lambda_sweep.png}
+\caption{Noise alignment alone at $\lambda\in\{1,2,3,4,8\}$, with 256 generated images per class. The connecting line follows increasing guidance strength.}
+\label{fig:narfm-sweep}
+\end{figure}
+
+\newcommand{\narfmgrid}[3]{%
+  \begin{figure}[p]
+  \centering
+  \includegraphics[width=\linewidth]{section5/#1.png}
+  \caption{#2 Each tile shows seeds 0--15 for the named target.}
+  \label{#3}
+  \end{figure}%
+}
+\narfmgrid{unguided}{Unguided samples provide the visual baseline for the target-guided settings.}{fig:narfm-unguided}
+\narfmgrid{na_only_lam3}{Noise alignment alone at $\lambda=3$ shows the effect of moderate early guidance.}{fig:narfm-na-three}
+\narfmgrid{na_only_lam8}{Noise alignment alone at $\lambda=8$ shows the same seeds at the stronger early guidance setting.}{fig:narfm-na-eight}
+\narfmgrid{rfm_only_every_step}{RFM-only samples show the effect of activation steering throughout sampling.}{fig:narfm-rfm}
+\narfmgrid{na_rfm}{Full NA-RFM samples show the combined effects of early noise alignment and later activation steering.}{fig:narfm-full}
+\clearpage

@@ -1,0 +1,244 @@
+{
+  "unguided": {
+    "accuracy": 10.0,
+    "fid": 157.75924355425167,
+    "per_class": {
+      "airplane": {
+        "accuracy": null,
+        "fid": 158.55603876327484
+      },
+      "automobile": {
+        "accuracy": null,
+        "fid": 172.00405878203765
+      },
+      "bird": {
+        "accuracy": null,
+        "fid": 144.14023858303983
+      },
+      "cat": {
+        "accuracy": null,
+        "fid": 143.65623535742213
+      },
+      "deer": {
+        "accuracy": null,
+        "fid": 138.62597501442562
+      },
+      "dog": {
+        "accuracy": null,
+        "fid": 153.09741585498864
+      },
+      "frog": {
+        "accuracy": null,
+        "fid": 169.43444986376375
+      },
+      "horse": {
+        "accuracy": null,
+        "fid": 157.6333140796267
+      },
+      "ship": {
+        "accuracy": null,
+        "fid": 171.71597778428207
+      },
+      "truck": {
+        "accuracy": null,
+        "fid": 168.7287314596553
+      }
+    }
+  },
+  "rfm_only_every_step": {
+    "accuracy": 96.25,
+    "fid": 94.9219044581728,
+    "per_class": {
+      "airplane": {
+        "accuracy": null,
+        "fid": 106.25587007780433
+      },
+      "automobile": {
+        "accuracy": null,
+        "fid": 63.391406628158904
+      },
+      "bird": {
+        "accuracy": null,
+        "fid": 116.07152214418875
+      },
+      "cat": {
+        "accuracy": null,
+        "fid": 117.66163005288419
+      },
+      "deer": {
+        "accuracy": null,
+        "fid": 97.33444194346163
+      },
+      "dog": {
+        "accuracy": null,
+        "fid": 101.17366091076798
+      },
+      "frog": {
+        "accuracy": null,
+        "fid": 111.23394299636203
+      },
+      "horse": {
+        "accuracy": null,
+        "fid": 84.4611161833715
+      },
+      "ship": {
+        "accuracy": null,
+        "fid": 81.89525454014944
+      },
+      "truck": {
+        "accuracy": null,
+        "fid": 69.74019910457935
+      }
+    }
+  },
+  "na_rfm": {
+    "accuracy": 95.7031,
+    "fid": 94.03053962633162,
+    "per_class": {
+      "airplane": {
+        "accuracy": null,
+        "fid": 97.68816121038532
+      },
+      "automobile": {
+        "accuracy": null,
+        "fid": 66.29461117611692
+      },
+      "bird": {
+        "accuracy": null,
+        "fid": 118.93316886799903
+      },
+      "cat": {
+        "accuracy": null,
+        "fid": 108.92419128123021
+      },
+      "deer": {
+        "accuracy": null,
+        "fid": 99.69819538208708
+      },
+      "dog": {
+        "accuracy": null,
+        "fid": 106.69747116081251
+      },
+      "frog": {
+        "accuracy": null,
+        "fid": 101.732811277461
+      },
+      "horse": {
+        "accuracy": null,
+        "fid": 83.3285756727218
+      },
+      "ship": {
+        "accuracy": null,
+        "fid": 74.39620537963822
+      },
+      "truck": {
+        "accuracy": null,
+        "fid": 82.61200485486404
+      }
+    }
+  },
+  "na_only_lam3": {
+    "accuracy": 61.99,
+    "fid": 91.01153826971438,
+    "per_class": {
+      "airplane": {
+        "accuracy": 76.5625,
+        "fid": 99.18429394095182
+      },
+      "automobile": {
+        "accuracy": 60.15625,
+        "fid": 72.75076146098189
+      },
+      "bird": {
+        "accuracy": 40.625,
+        "fid": 110.53815702358531
+      },
+      "cat": {
+        "accuracy": 50.0,
+        "fid": 115.56842251341146
+      },
+      "deer": {
+        "accuracy": 60.9375,
+        "fid": 98.20902522309763
+      },
+      "dog": {
+        "accuracy": 60.15625,
+        "fid": 100.59745281796711
+      },
+      "frog": {
+        "accuracy": 72.265625,
+        "fid": 94.81017383530644
+      },
+      "horse": {
+        "accuracy": 63.671875,
+        "fid": 80.28900849883775
+      },
+      "ship": {
+        "accuracy": 77.34375,
+        "fid": 64.83376266530999
+      },
+      "truck": {
+        "accuracy": 58.203125,
+        "fid": 73.33432471769436
+      }
+    }
+  },
+  "na_only_lam8": {
+    "accuracy": 79.8,
+    "fid": 111.01592198402702,
+    "per_class": {
+      "airplane": {
+        "accuracy": 96.484375,
+        "fid": 131.05433899964908
+      },
+      "automobile": {
+        "accuracy": 70.3125,
+        "fid": 84.1809348814192
+      },
+      "bird": {
+        "accuracy": 60.9375,
+        "fid": 130.10089216113818
+      },
+      "cat": {
+        "accuracy": 66.796875,
+        "fid": 138.6946438100194
+      },
+      "deer": {
+        "accuracy": 83.984375,
+        "fid": 128.66857031444135
+      },
+      "dog": {
+        "accuracy": 77.34375,
+        "fid": 132.5789259876534
+      },
+      "frog": {
+        "accuracy": 93.75,
+        "fid": 122.2475005567891
+      },
+      "horse": {
+        "accuracy": 91.40625,
+        "fid": 89.82775919440888
+      },
+      "ship": {
+        "accuracy": 88.28125,
+        "fid": 75.87349831270575
+      },
+      "truck": {
+        "accuracy": 68.75,
+        "fid": 76.93215562204585
+      }
+    }
+  },
+  "na_only_lam1": {
+    "accuracy": 26.9140625,
+    "fid": 121.08940555066108
+  },
+  "na_only_lam2": {
+    "accuracy": 46.484375,
+    "fid": 97.89592020739308
+  },
+  "na_only_lam4": {
+    "accuracy": 70.546875,
+    "fid": 92.1535596582652
+  }
+}

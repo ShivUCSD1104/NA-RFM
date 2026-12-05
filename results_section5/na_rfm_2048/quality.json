@@ -1,0 +1,128 @@
+{
+  "dataset": "cifar10",
+  "average_fid": 45.54157953093217,
+  "average_inception_score": 3.6267065048217773,
+  "classes": [
+    {
+      "fid": 50.385799537038565,
+      "inception_score": 3.354084014892578,
+      "accuracy": 99.755859375,
+      "correct": 2043,
+      "total": 2048,
+      "target": 0,
+      "name": "airplane",
+      "num_samples": 2048,
+      "num_ref": 6000,
+      "samples": "/home/v8shah/private/dsc180-starter/na-rfm/results/table2/na_rfm_2048/airplane/samples.pt"
+    },
+    {
+      "fid": 26.220821726316586,
+      "inception_score": 2.832261562347412,
+      "accuracy": 99.853515625,
+      "correct": 2045,
+      "total": 2048,
+      "target": 1,
+      "name": "automobile",
+      "num_samples": 2048,
+      "num_ref": 6000,
+      "samples": "/home/v8shah/private/dsc180-starter/na-rfm/results/table2/na_rfm_2048/automobile/samples.pt"
+    },
+    {
+      "fid": 56.205135792744784,
+      "inception_score": 4.8827338218688965,
+      "accuracy": 93.994140625,
+      "correct": 1925,
+      "total": 2048,
+      "target": 2,
+      "name": "bird",
+      "num_samples": 2048,
+      "num_ref": 6000,
+      "samples": "/home/v8shah/private/dsc180-starter/na-rfm/results/table2/na_rfm_2048/bird/samples.pt"
+    },
+    {
+      "fid": 53.27264955175116,
+      "inception_score": 3.641340970993042,
+      "accuracy": 99.755859375,
+      "correct": 2043,
+      "total": 2048,
+      "target": 3,
+      "name": "cat",
+      "num_samples": 2048,
+      "num_ref": 6000,
+      "samples": "/home/v8shah/private/dsc180-starter/na-rfm/results/table2/na_rfm_2048/cat/samples.pt"
+    },
+    {
+      "fid": 44.44029225710932,
+      "inception_score": 3.854933500289917,
+      "accuracy": 99.755859375,
+      "correct": 2043,
+      "total": 2048,
+      "target": 4,
+      "name": "deer",
+      "num_samples": 2048,
+      "num_ref": 6000,
+      "samples": "/home/v8shah/private/dsc180-starter/na-rfm/results/table2/na_rfm_2048/deer/samples.pt"
+    },
+    {
+      "fid": 59.42237032398651,
+      "inception_score": 3.3285880088806152,
+      "accuracy": 98.14453125,
+      "correct": 2010,
+      "total": 2048,
+      "target": 5,
+      "name": "dog",
+      "num_samples": 2048,
+      "num_ref": 6000,
+      "samples": "/home/v8shah/private/dsc180-starter/na-rfm/results/table2/na_rfm_2048/dog/samples.pt"
+    },
+    {
+      "fid": 46.071117338937825,
+      "inception_score": 4.888355255126953,
+      "accuracy": 98.92578125,
+      "correct": 2026,
+      "total": 2048,
+      "target": 6,
+      "name": "frog",
+      "num_samples": 2048,
+      "num_ref": 6000,
+      "samples": "/home/v8shah/private/dsc180-starter/na-rfm/results/table2/na_rfm_2048/frog/samples.pt"
+    },
+    {
+      "fid": 40.276485021928806,
+      "inception_score": 3.4751150608062744,
+      "accuracy": 99.267578125,
+      "correct": 2033,
+      "total": 2048,
+      "target": 7,
+      "name": "horse",
+      "num_samples": 2048,
+      "num_ref": 6000,
+      "samples": "/home/v8shah/private/dsc180-starter/na-rfm/results/table2/na_rfm_2048/horse/samples.pt"
+    },
+    {
+      "fid": 39.613882195046045,
+      "inception_score": 3.1585118770599365,
+      "accuracy": 83.642578125,
+      "correct": 1713,
+      "total": 2048,
+      "target": 8,
+      "name": "ship",
+      "num_samples": 2048,
+      "num_ref": 6000,
+      "samples": "/home/v8shah/private/dsc180-starter/na-rfm/results/table2/na_rfm_2048/ship/samples.pt"
+    },
+    {
+      "fid": 39.507241564462106,
+      "inception_score": 2.8511409759521484,
+      "accuracy": 84.912109375,
+      "correct": 1739,
+      "total": 2048,
+      "target": 9,
+      "name": "truck",
+      "num_samples": 2048,
+      "num_ref": 6000,
+      "samples": "/home/v8shah/private/dsc180-starter/na-rfm/results/table2/na_rfm_2048/truck/samples.pt"
+    }
+  ],
+  "average_accuracy": 95.80078125
+}
