@@ -1,0 +1,60 @@
+\section{Class Information in Gaussian Denoising}
+\label{sec:gaussian-study}
+
+Noise alignment constructs an inference-time correction from the difference between a class-specific Gaussian estimate and an estimate pooled across classes. We first test whether that difference points toward the clean image as corruption increases. This gives us a known reconstruction target before we turn to class accuracy and FID on generated samples.
+
+\subsection{Held-out protocol}
+
+We sampled 32 CIFAR-10 test images per class without replacement using seed 2026. Pixels were scaled to $[-1,1]$. For each image we drew one standard Gaussian noise vector $\epsilon$ and reused it across filters, ranks, and noise levels. We evaluated the corrupted image $y=x+\sigma\epsilon$ at $\sigma\in\{0.21,1,3.33,6\}$, spanning low noise through the high-noise alignment window \cite{wang2026narfm}. The filters use saved PCA fits from the training split. For mean $\mu$, directions $u_j$, and eigenvalues $v_j$, the rank-$r$ estimate is
+\[
+\widehat{x}_r(y;\sigma)=\mu+\sum_{j=1}^{r}
+\frac{v_j}{v_j+\sigma^2+10^{-8}}u_j u_j^\top(y-\mu).
+\]
+We compute mean squared error (MSE) over unclipped RGB pixel coordinates for the correct-class filter, the pooled filter, and each of the nine wrong-class filters. The wrong-class score is the average of the nine losses on the same image. The main comparison retains 1,000 directions. The rank ablation reuses the fits and retains the first 64 or 256 directions.
+
+\subsection{When does the correct class help?}
+
+At $\sigma=3.33$, the correct-class MSE was 0.08959, 3.1\% below the pooled MSE of 0.09246. Wrong-class filters averaged 0.09757. The correct-class advantage increased to 3.7\% at $\sigma=6$. At $\sigma=0.21$, the pooled filter performed slightly better on average. Truncating the PCA basis to 64 directions left the paired correct-class advantage at $\sigma=3.33$ nearly unchanged. Appendix~\ref{app:data} gives the absolute MSEs for all ranks, which allow the relative advantage and the absolute error to be examined independently.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{extension/denoising_comparison.png}
+\caption{Mean paired MSE relative to the pooled filter across noise levels (left) and PCA ranks at $\sigma=3.33$ (right). Negative differences favor the class filter.}
+\label{fig:held-out-denoising}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{rrrr}
+\toprule
+Noise $\sigma$ & Mean MSE difference & 95\% interval & Images improved \\
+\midrule
+\sectionfiverows{extension/paired_rows.tex}
+\bottomrule
+\end{tabular}
+\caption{Correct-class MSE minus pooled MSE at rank 1,000. The 95\% percentile intervals use 4,000 paired image bootstrap draws stratified by class.}
+\label{tab:paired-denoising}
+\end{table}
+
+The high-noise gain was broad across classes but varied across images. At $\sigma=3.33$, all ten class means favored the correct-class estimate, while 70.3\% of individual images improved. Airplane and horse showed larger reductions than frog and truck. The paired interval at this noise level was $[-0.00358,-0.00219]$, conditional on the fixed fits and noise realizations. At $\sigma=0.21$, 38.8\% of images improved and the interval favored the pooled filter. These intervals describe sampling variability across held-out images and leave out uncertainty over training fits or new noise draws.
+
+\subsection{How far should the correction move?}
+
+Let $p$ be the pooled estimate and $d$ the correct-class estimate minus $p$. We evaluated $p+\alpha d$ on the same held-out inputs for a prespecified grid $\alpha\in\{0,0.25,0.5,1,2,3\}$ at rank 1,000. With $\langle\cdot,\cdot\rangle$ denoting the pixel-averaged inner product, its change in MSE relative to $p$ is
+\[
+\Delta(\alpha)=-2\alpha\langle x-p,d\rangle
++\alpha^2\langle d,d\rangle.
+\]
+The first term measures whether the correction points toward the missing signal. The squared term penalizes a large move. This explains how a correction can improve the estimate at one scale and worsen it when extrapolated.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{extension/correction_and_classes.png}
+\caption{Left: scaling the Gaussian correction from the pooled estimate at rank 1,000. Right: per-class paired MSE changes for the full correction ($\alpha=1$).}
+\label{fig:correction-and-classes}
+\end{figure}
+
+At $\sigma=0.21$, a half-strength correction reduced MSE to 0.00833 from 0.00845 for the pooled estimate, whereas applying the full correction raised it to 0.00862. At $\sigma=3.33$ and $6$, full strength gave the lowest MSE on the tested grid. At scale 2 the MSE exceeded the pooled baseline at both noise levels. These are descriptive comparisons on the same held-out set. The scale here acts directly on Gaussian estimates. The sampler's $\lambda$ controls a correction embedded in an iterative model, so the numerical strengths should be interpreted within their respective experiments.
+
+The class filters and pooled filter were trained on different sample counts. The wrong-class controls hold the class-fit size fixed and show that the label supplied to the filter matters. The next section examines class guidance in the generation setting, where the clean target is unknown and success is measured with label accuracy and distributional quality.

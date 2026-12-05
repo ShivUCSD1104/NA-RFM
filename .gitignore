@@ -4,6 +4,8 @@ __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 .venv/
+.jupyter/
+/.cache/
 .env
 
 # Local dataset, pinned dependency checkouts, and generated batches

@@ -4,8 +4,8 @@
 \usepackage{style/dsc180reportstyle}
 \setcitestyle{numbers}
 
-\title{Replicating Noise-Aligned RFM Steering on CIFAR-10}
-\author{Shiv Mehta \\ {\tt shm010@ucsd.edu}}
+\title{When Does Class Information Help in Diffusion Steering? Evidence from CIFAR-10}
+\author{Shiv Mehta \\ {\tt shm010@ucsd.edu} \And Yusu Wang \\ {\tt yusuwang@ucsd.edu}}
 
 \makeatletter
 \newcommand{\sectionfiverows}[1]{\@@input #1 }
@@ -15,23 +15,30 @@
 \maketitle
 
 \begin{abstract}
-Noise-Aligned RFM Steering (NA-RFM) adds class control to a pretrained unconditional diffusion model by combining an early correction based on class image statistics with later activation steering. We examine its CIFAR-10 ablations using five settings at 256 images per class. Raising the noise-alignment strength from 3 to 8 improves target accuracy from 61.99\% to 79.80\%, while mean class Fr\'echet Inception Distance (FID) increases from 91.01 to 111.02. Full NA-RFM reaches 95.70\% accuracy and 94.03 mean class FID. At 2,048 images per class, the saved full-method run reaches 95.80\% accuracy and 45.54 FID, compared with 96.6\% and 41.4 in the original paper. At 256 images per class, RFM-only scores slightly higher on accuracy than full NA-RFM, reversing the accuracy ordering in the paper's ablations.
+We study class information in denoising and guidance strength in unconditional CIFAR-10 generation. On 320 held-out images, correct-class Gaussian denoising reduces mean squared error by 3.1\% relative to a pooled filter at noise level 3.33. At low noise, a partial class correction helps slightly, while the full correction hurts. At higher noise, the full correction performs best among the tested scales, and larger extrapolations increase error. In the generation experiments, increasing noise-alignment strength from 3 to 8 raises target accuracy from 61.99\% to 79.80\% while worsening mean class Fr\'echet Inception Distance (FID) from 91.01 to 111.02. Full NA-RFM achieves 95.70\% accuracy and 94.03 FID at 256 images per class, and 95.80\% accuracy and 45.54 FID at 2,048 per class. The controlled denoising and generation results show where stronger class guidance helps and where its gains come at a cost.
 \end{abstract}
+
+\begin{center}
+Code: \url{https://github.com/ShivUCSD1104/EDM_CIFAR10}
+\end{center}
 
 \maketoc
 \clearpage
 
 \section{Introduction}
 
-An unconditional diffusion model learns to generate samples from a broad data distribution. Steering that model toward a requested class at inference time calls for an additional signal. Gradient-based guidance can obtain that signal by differentiating an external objective during sampling. Wang et al.\ propose NA-RFM, which constructs two guidance signals offline and combines them during sampling without inference-time gradients \cite{wang2026narfm}.
+An unconditional diffusion model learns to generate samples from a broad data distribution. Steering that model toward a requested class at inference time calls for an additional signal. Gradient-based guidance can obtain that signal by differentiating an external objective during sampling \cite{ye2024tfg}. Wang et al.\ propose NA-RFM, which constructs two guidance signals offline and combines them during sampling without inference-time gradients \cite{wang2026narfm}.
 
-The method uses noise alignment for the early steps, where class-conditioned image statistics provide a coarse correction. It uses a Recursive Feature Machine (RFM) direction in later steps, when the model's activations carry more discriminative information about the target. CIFAR-10 provides a controlled setting for separating these effects, since the same ten classes can be used to build offline guidance, hold the seed bank fixed across settings, and measure both class alignment and distributional fit.
+The method uses noise alignment for the early steps, where class-conditioned image statistics provide a coarse correction. It uses a Recursive Feature Machine (RFM) \cite{radhakrishnan2024rfm} direction in later steps, when the model's activations carry more discriminative information about the target. CIFAR-10 \cite{krizhevsky2009cifar} provides a controlled setting for separating these effects, since the same ten classes can be used to build offline guidance, hold the seed bank fixed across settings, and measure both class alignment and distributional fit.
 
-We compare unguided sampling, two noise-alignment strengths, RFM-only steering, and full NA-RFM. We also examine a five-point noise-alignment sweep and compare the full method at 2,048 generated images per class with the paper at the same sample count.
+We ask two linked questions. First, when does class information improve estimates of clean images from noisy observations, and how does the answer change with the retained PCA rank or the correction scale? We use held-out images, with the clean image known, to measure the Gaussian correction directly. Second, how do stronger guidance and later activation steering affect label accuracy and FID during generation? We compare five sampling settings and a noise-alignment strength sweep, then examine full NA-RFM at the paper's larger sample count.
 
+\input{gaussian_study.tex}
 \input{experiments.tex}
 
 \section{Discussion}
+
+The denoising results place the benefit of the full Gaussian correction in the higher-noise regime tested here. Partial correction helps at low noise, and extrapolation beyond the correct-class estimate can increase error. This motivates evaluating guidance strength explicitly during generation, where the correction is one term in a sequence of denoising updates and there is no reference clean image per seed.
 
 The noise-alignment sweep shows that increasing the guidance strength can improve target recognition while making the generated feature distribution less similar to the reference. At the same sample count, RFM-only and full NA-RFM give substantially higher target accuracy than noise alignment alone. At 256 samples per class, the FID advantage of full NA-RFM over RFM-only is small, and its accuracy is slightly lower. A fixed seed bank makes the comparisons easier to interpret, but a single such evaluation does not establish whether the reversal would persist across new seed banks.
 
@@ -39,4 +46,10 @@ Mean class FID is sensitive to the number of generated images and uses the Incep
 
 \bibliographystyle{style/dsc180bibstyle}
 \bibliography{reference}
+\appendix
+\input{data_appendix.tex}
+\section{AI Use Statement}
+
+GPT-6.2 Sol and Grok 4.7 were used to understand the NA-RFM repository, explore possible experiments, and assist with implementation and report editing. The held-out results were computed by running the accompanying notebook on CIFAR-10 test images and the saved PCA fits.
+
 \end{document}

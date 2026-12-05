@@ -1,6 +1,8 @@
-\section{Methods}
+\section{Class Guidance During Generation}
 
-The base model is a frozen unconditional CIFAR-10 improved DDPM U-Net. Noise-Aligned RFM Steering (NA-RFM) constructs class guidance offline and applies it during deterministic, 100-step DDIM sampling \cite{wang2026narfm}. At high noise, noise alignment adds a correction from the difference between class-specific and pooled Gaussian denoising estimates. At lower noise, activation steering shifts the denoiser's block-9 activations along a target-versus-rest direction learned with a Recursive Feature Machine (RFM). The full configuration uses noise-alignment strength $\lambda=3$, RFM strength 1, and a steering extrapolation scale of 2.
+\subsection{Sampling and evaluation}
+
+The base model is a frozen unconditional CIFAR-10 improved DDPM U-Net \cite{nichol2021improved}. Noise-Aligned RFM Steering (NA-RFM) constructs class guidance offline and applies it during deterministic, 100-step DDIM sampling \cite{song2021ddim,wang2026narfm}. At high noise, noise alignment adds a correction from the difference between class-specific and pooled Gaussian denoising estimates. At lower noise, activation steering shifts the denoiser's block-9 activations along a target-versus-rest direction learned with a Recursive Feature Machine (RFM). The full configuration uses noise-alignment strength $\lambda=3$, RFM strength 1, and a steering extrapolation scale of 2.
 
 The offline Gaussian fits retain 1,000 PCA directions per class using 5,000 training images, with a pooled fit using all 50,000 training images. The RFM directions use activations from 1,000 training images per class, collected at noise level $\sigma\approx0.21$. Figure~\ref{fig:narfm-pca} shows the means and first eight PCA directions for automobile and cat. Table~\ref{tab:narfm-auc} summarizes the saved local offline fits. These held-out AUCs measure target-versus-rest discrimination in feature space.
 
@@ -24,9 +26,9 @@ Class & Held-out AUC & Class & Held-out AUC \\
 \label{tab:narfm-auc}
 \end{table}
 
-The five sampling settings use seeds 0--255 for each requested class. They comprise unguided sampling, noise alignment alone at $\lambda=3$ and $\lambda=8$, RFM alone at all steps, and full NA-RFM. Target accuracy is measured with a frozen CIFAR-10 ConvNeXt-Tiny classifier. FID compares the generated images for each target with its 6,000 real CIFAR-10 images (training and test combined), then averages over the ten classes. Target accuracy measures class alignment through the evaluator, while mean class FID measures agreement between the generated and reference feature distributions.
+The five sampling settings use seeds 0--255 for each requested class. They comprise unguided sampling, noise alignment alone at $\lambda=3$ and $\lambda=8$, RFM alone at all steps, and full NA-RFM. Target accuracy is measured with a frozen CIFAR-10 ConvNeXt-Tiny classifier \cite{liu2022convnext}. FID \cite{heusel2017fid} compares the generated images for each target with its 6,000 real CIFAR-10 images (training and test combined), then averages over the ten classes. Target accuracy measures class alignment through the evaluator, while mean class FID measures agreement between the generated and reference feature distributions.
 
-\section{Results}
+\subsection{Accuracy, FID, and timing}
 
 \begin{table}[htbp]
 \centering

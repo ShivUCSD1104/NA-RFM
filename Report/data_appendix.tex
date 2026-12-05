@@ -1,0 +1,87 @@
+\clearpage
+\section{Numerical Results}
+\label{app:data}
+
+\subsection{Held-out Gaussian denoising}
+
+The tables report the observed averages. The notebook also exports all paired image-level rank evaluations, including the test indices, in \texttt{extension/denoising\_losses.csv}.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{rrrrr}
+\toprule
+Noise $\sigma$ & PCA rank & Correct class & Pooled & Wrong class \\
+\midrule
+\sectionfiverows{extension/rank_rows.tex}
+\bottomrule
+\end{tabular}
+\caption{Test-image MSE by noise level, PCA rank, and class information.}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{rrrrrrr}
+\toprule
+& \multicolumn{6}{c}{Gaussian correction scale $\alpha$}\\
+\cmidrule(lr){2-7}
+Noise $\sigma$ & 0 & 0.25 & 0.5 & 1 & 2 & 3 \\
+\midrule
+\sectionfiverows{extension/strength_rows.tex}
+\bottomrule
+\end{tabular}
+\caption{Test-image MSE across correction scales at 1,000 PCA directions. Scale 0 is the pooled estimate and scale 1 is the correct-class estimate.}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Class & $\sigma=0.21$ & $\sigma=1$ & $\sigma=3.33$ & $\sigma=6$ \\
+\midrule
+\sectionfiverows{extension/class_rows.tex}
+\bottomrule
+\end{tabular}
+\caption{Per-class mean MSE difference, correct class minus pooled, using 1,000 PCA directions. Each class has 32 test images.}
+\end{table}
+
+\subsection{Generated-sample evaluation}
+
+The first five numeric columns use 256 generated images per class. The last column uses 2,048 images per class.
+
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Class & Unguided & NA, $\lambda=3$ & NA, $\lambda=8$ & RFM & NA-RFM & NA-RFM (2,048) \\
+\midrule
+\sectionfiverows{extension/generation_accuracy_rows.tex}
+\bottomrule
+\end{tabular}
+\caption{Per-class target accuracy (\%) for the generated-image runs.}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Class & Unguided & NA, $\lambda=3$ & NA, $\lambda=8$ & RFM & NA-RFM & NA-RFM (2,048) \\
+\midrule
+\sectionfiverows{extension/generation_fid_rows.tex}
+\bottomrule
+\end{tabular}
+\caption{Per-class FID against 6,000 real images of the same target class.}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{rrr}
+\toprule
+$\lambda$ & Target accuracy (\%) & Mean class FID \\
+\midrule
+\sectionfiverows{extension/sweep_rows.tex}
+\bottomrule
+\end{tabular}
+\caption{Noise-alignment-only sweep at 256 generated images per class.}
+\end{table}
